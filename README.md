@@ -1,24 +1,50 @@
-# Hi, I'm Cardin Ia
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:003262,100:FDB515&height=180&section=header&text=Cardin%20Ia&fontSize=48&fontColor=ffffff&animation=fadeIn" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=FDB515&center=true&vCenter=true&width=560&lines=CS+%40+UC+Berkeley;CSUA+Industry+Relations+Officer;Building+Cardly%2C+used+at+10%2B+schools;Looking+for+a+summer+2027+SWE+internship" />
+
+![Berkeley](https://img.shields.io/badge/UC%20Berkeley-003262?style=for-the-badge&logoColor=FDB515)
+![CSUA](https://img.shields.io/badge/CSUA-Industry%20Relations-FDB515?style=for-the-badge&labelColor=003262)
+
+</div>
+
+## ~/about
 
 First-year Computer Science student at UC Berkeley and Industry Relations Officer at the Computer Science Undergraduate Association. I teach myself by building things people use.
 
-## Projects
+## ~/projects
 
-- **[Cardly](https://cardly.study)**: flashcard study platform used by students at 10+ schools. HTML, CSS, JavaScript.
-- **[Animator](https://github.com/Cardin-Ia/animator)**: a small functional language with a browser interpreter for time-based vector animations, inspired by CS 61A.
-- **[MonkeyNotes](https://github.com/Cardin-Ia/MonkeyNotes)**: typing-test game for taking notes.
-- **[Future Investors Club Leaderboard](https://chsfic.com)**: stock market simulation leaderboard and market news for my high school club.
-- **[Eco Clean Surface Care](https://ecocleansurfacecare.com)**: booking and services site for my family's cleaning business.
+| Project | What it is | Stack |
+|---|---|---|
+| [Cardly](https://cardly.study) | Free AP flashcard platform with an AI study chatbot and progress bar, used by students at 10+ schools | HTML, CSS, JS |
+| [Animator](https://github.com/Cardin-Ia/animator) | CS 61A project | JS |
+| [MonkeyNotes](https://github.com/Cardin-Ia/MonkeyNotes) | Typing-test game for taking notes | JS |
+| [Future Investors Club](https://chsfic.com) | Stock market simulation leaderboard and news for my high school club | Web |
+| [Eco Clean Surface Care](https://ecocleansurfacecare.com) | Booking site for my family's cleaning business | Web |
 
-## Skills
+## ~/skills
 
-- **Languages:** Python, JavaScript, C, Java, SQL, HTML, CSS
-- **Tools:** Git, GitHub
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
 
-## Now
+## ~/now
 
-Looking for a software engineering internship for summer 2027.
+```python
+class Cardin:
+    school = "UC Berkeley"
+    major = "Computer Science"
+    building = ["Cardly", "Animator"]
+    seeking = "SWE internship, summer 2027"
+```
 
-## Contact
+## ~/contact
 
-[LinkedIn](https://linkedin.com/in/cardin-ia)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/cardin-ia)
