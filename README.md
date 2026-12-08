@@ -18,6 +18,7 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 | Project | What it is | Stack |
 |---|---|---|
 | [Cardly](https://cardly.study) | Free AP flashcard platform with an AI study chatbot and progress bar, used by students at 10+ schools | HTML, CSS, JS |
+| [Cold Mail](https://github.com/Cardin-Ia/Cold-Mail) | Tracker for my daily cold internship emails from Gmail: replies, bounces and follow-ups, with a fake-data demo on Render | Python, FastAPI, SQLite |
 | [Animator](https://github.com/Cardin-Ia/animator) | CS 61A project | JS |
 | [MonkeyNotes](https://github.com/Cardin-Ia/MonkeyNotes) | Typing-test game for taking notes | JS |
 | [Future Investors Club](https://chsfic.com) | Stock market simulation leaderboard and news for my high school club | Web |
@@ -26,6 +27,7 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 ## ~/skills
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
@@ -41,7 +43,7 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 class Cardin:
     school = "UC Berkeley"
     major = "Computer Science"
-    building = ["Cardly", "Animator"]
+    building = ["Cardly", "Cold Mail", "Animator"]
     seeking = "SWE internship, summer 2027"
 ```
 
