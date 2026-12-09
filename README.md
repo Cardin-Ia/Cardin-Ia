@@ -22,7 +22,7 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 | [Cold Mail](https://github.com/Cardin-Ia/Cold-Mail) | Tracker for my daily cold internship emails from Gmail: replies, bounces and follow-ups, with a fake-data demo on Render | Python, FastAPI, SQLite |
 | [Animator](https://github.com/Cardin-Ia/animator) | CS 61A project | JS |
 | [MonkeyNotes](https://github.com/Cardin-Ia/MonkeyNotes) | Typing-test game for taking notes | JS |
-| [Future Investors Club]( https://cardin-ia.github.io/Future-Investors-Club/) | Stock market simulation leaderboard and news for my high school club | Web |
+| [Future Investors Club](https://cardin-ia.github.io/Future-Investors-Club/) | Stock market simulation leaderboard and news for my high school club | Web |
 | [Eco Clean Surface Care](https://ecocleansurfacecare.com) | Booking site for my family's cleaning business | Web |
 
 ## ~/skills
