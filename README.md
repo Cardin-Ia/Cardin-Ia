@@ -17,6 +17,7 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 
 | Project | What it is | Stack |
 |---|---|---|
+| [Portfolio](https://cardin-ia.github.io) | My personal site: who I am, what I build, with a live Campanile that follows the real Berkeley sky | HTML, CSS, JS |
 | [Cardly](https://cardly.study) | Free AP flashcard platform with an AI study chatbot and progress bar, used by students at 10+ schools | HTML, CSS, JS |
 | [Cold Mail](https://github.com/Cardin-Ia/Cold-Mail) | Tracker for my daily cold internship emails from Gmail: replies, bounces and follow-ups, with a fake-data demo on Render | Python, FastAPI, SQLite |
 | [Animator](https://github.com/Cardin-Ia/animator) | CS 61A project | JS |
@@ -49,4 +50,5 @@ class Cardin:
 
 ## ~/contact
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-003262?style=flat-square&logo=githubpages&logoColor=white)](https://cardin-ia.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/cardin-ia)
