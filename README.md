@@ -2,9 +2,10 @@
 
 <a href="https://cardin-ia.github.io"><img src="assets/hero.svg" width="100%" alt="Cardin Ia, Computer Science at UC Berkeley"></a>
 
-<a href="https://cardin-ia.github.io"><img src="https://img.shields.io/badge/Portfolio-cardin--ia.github.io-FDB515?style=for-the-badge&labelColor=06080d&logo=githubpages&logoColor=FDB515" alt="Portfolio"></a>
-<a href="https://linkedin.com/in/cardin-ia"><img src="https://img.shields.io/badge/LinkedIn-cardin--ia-5b8cff?style=for-the-badge&labelColor=06080d&logo=linkedin&logoColor=5b8cff" alt="LinkedIn"></a>
-<a href="https://cardin-ia.github.io/assets/Cardin-Ia-Resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-2bc48a?style=for-the-badge&labelColor=06080d&logo=readdotcv&logoColor=2bc48a" alt="Resume"></a>
+<a href="https://cardin-ia.github.io"><img src="https://img.shields.io/badge/Portfolio-06080d?style=for-the-badge&logo=githubpages&logoColor=FDB515" alt="Portfolio"></a>
+<a href="https://linkedin.com/in/cardin-ia"><img src="https://img.shields.io/badge/LinkedIn-06080d?style=for-the-badge&logo=linkedin&logoColor=5b8cff" alt="LinkedIn"></a>
+<a href="https://cardin-ia.github.io/assets/Cardin-Ia-Resume.pdf"><img src="https://img.shields.io/badge/Resume-06080d?style=for-the-badge&logo=readdotcv&logoColor=2bc48a" alt="Resume"></a>
+<img src="https://img.shields.io/badge/Open_to-Summer_2027_SWE-FDB515?style=for-the-badge&labelColor=06080d" alt="Open to Summer 2027 SWE internships">
 
 </div>
 
