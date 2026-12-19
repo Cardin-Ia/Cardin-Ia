@@ -166,6 +166,9 @@ card('p-fic', f'{SITE}/projects/fic-720.webp', 'FIC Leaderboard', '60+ MEMBERS',
 card('p-ecoclean', f'{C}/ecoclean-720.webp', 'Eco Clean', 'LIVE BUSINESS', GREEN, 'ecocleansurfacecare.com',
      'Rebuilt my family’s carpet and tile cleaning business site from scratch, with a booking form that goes straight to my dad’s inbox.',
      ['HTML/CSS', 'JavaScript', 'Forms'], 0.3)
+card('p-airshed', os.path.join(HERE, 'shots/airshed-720.webp'), 'Airshed', 'LIVE · EPA AIRNOW', GREEN, 'airshed.pages.dev',
+     'Statewide California air quality map with live EPA AirNow monitor readings, AQI estimates, place search and hourly replay.',
+     ['TypeScript', 'React', 'MapLibre GL'], 0)
 
 # ---------------------------------------------------------------- portfolio feature
 def feature():

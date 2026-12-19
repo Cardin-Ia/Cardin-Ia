@@ -15,7 +15,7 @@
 
 <img src="assets/campanile.svg" align="right" width="300" alt="A rotating 3D particle model of Sather Tower, the Berkeley Campanile">
 
-First-year Computer Science student at UC Berkeley and Industry Relations Officer at the Computer Science Undergraduate Association. I teach myself by building things people use.
+First-year Computer Science student at UC Berkeley, Cohort Member in the CS Scholars Program, and Industry Relations Officer at the Computer Science Undergraduate Association. I teach myself by building things people use.
 
 - **Cardly**, a free AP flashcard site I built in high school, spread by word of mouth to students at 10+ schools across 3 states.
 - **Cold Mail** tracks the cold internship emails I send every day, with 200+ tests running on CI.
@@ -28,23 +28,28 @@ First-year Computer Science student at UC Berkeley and Industry Relations Office
 <img src="assets/h-projects.svg" width="100%" alt="02 ~/projects">
 
 <p align="center">
+  <a href="https://airshed.pages.dev"><img src="assets/p-airshed.svg" width="49%" alt="Airshed: live California air quality map from EPA AirNow monitor readings"></a>
   <a href="https://cardly.study"><img src="assets/p-cardly.svg" width="49%" alt="Cardly: free AP flashcard site used at 10+ schools"></a>
+</p>
+<p align="center">
   <a href="https://cold-email-tracker-wl5j.onrender.com"><img src="assets/p-coldmail.svg" width="49%" alt="Cold Mail: Gmail cold email tracker with 200+ tests on CI"></a>
-</p>
-<p align="center">
   <a href="https://cardin-ia.github.io/animator"><img src="assets/p-animator.svg" width="49%" alt="Animator: a functional language that renders animations"></a>
-  <a href="https://cardin-ia.github.io/MonkeyNotes"><img src="assets/p-monkeynotes.svg" width="49%" alt="MonkeyNotes: typing practice for lecture notes"></a>
 </p>
 <p align="center">
+  <a href="https://cardin-ia.github.io/MonkeyNotes"><img src="assets/p-monkeynotes.svg" width="49%" alt="MonkeyNotes: typing practice for lecture notes"></a>
   <a href="https://cardin-ia.github.io/Future-Investors-Club/"><img src="assets/p-fic.svg" width="49%" alt="Future Investors Club leaderboard"></a>
+</p>
+<p align="center">
   <a href="https://ecocleansurfacecare.com"><img src="assets/p-ecoclean.svg" width="49%" alt="Eco Clean Surface Care booking site"></a>
 </p>
 
-<p align="center"><sub><b>Source</b> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cardly">Cardly</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cold-Mail">Cold Mail</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/animator">Animator</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/MonkeyNotes">MonkeyNotes</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Future-Investors-Club">FIC Leaderboard</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Eco-Clean-Surface-Care">Eco Clean</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cardin-Ia.github.io">Portfolio</a></sub></p>
+<p align="center"><sub><b>Source</b> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/airshed">Airshed</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cardly">Cardly</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cold-Mail">Cold Mail</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/animator">Animator</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/MonkeyNotes">MonkeyNotes</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Future-Investors-Club">FIC Leaderboard</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Eco-Clean-Surface-Care">Eco Clean</a> &nbsp;·&nbsp; <a href="https://github.com/Cardin-Ia/Cardin-Ia.github.io">Portfolio</a></sub></p>
 
 <img src="assets/h-stack.svg" width="100%" alt="03 ~/stack">
 
-<img src="assets/stack.svg" width="100%" alt="Skills: Python, FastAPI, JavaScript, C, Java, SQL, HTML, CSS, Git, GitHub, SQLite, Gmail API, pytest, Linux, Cloudflare Workers, GitHub Actions">
+<img src="assets/stack.svg" width="100%" alt="Skills orbiting a particle globe: Python, C, TypeScript, Git, React, Cloudflare Workers, Vite, JavaScript, SQL, GitHub Actions, CSS, FastAPI, Java, MapLibre GL, HTML, Gmail API, Linux, SQLite, pytest, GitHub">
+
+<img src="assets/stack-list.svg" width="100%" alt="All skills, sorted. Languages: C, Java, JavaScript, Python, SQL, TypeScript. Frontend: CSS, HTML, MapLibre GL, React, Vite. Backend and Data: Cloudflare Workers, FastAPI, Gmail API, SQLite. Tools and Testing: Git, GitHub, GitHub Actions, Linux, pytest.">
 
 <img src="assets/h-now.svg" width="100%" alt="04 ~/now">
 

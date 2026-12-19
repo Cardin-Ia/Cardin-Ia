@@ -6,12 +6,17 @@ rnd = random.Random(5)
 W, H = 1000, 350
 CX, CY = 500, 178
 ICONS = json.load(open(os.path.join(HERE, 'icons.json')))
-skills = [('siPython', 'Python', '3776AB'), ('siFastapi', 'FastAPI', '05A895'), ('siJavascript', 'JavaScript', 'F7DF1E'),
-          ('siC', 'C', 'A8B9CC'), ('siOpenjdk', 'Java', 'ED8B00'), ('siPostgresql', 'SQL', '6B8FFF'),
-          ('siHtml5', 'HTML', 'E34F26'), ('siCss', 'CSS', '9b6ef0'), ('siGit', 'Git', 'F05032'),
-          ('siGithub', 'GitHub', 'FFFFFF'), ('siSqlite', 'SQLite', '4FA8D8'), ('siGmail', 'Gmail API', 'EA4335'),
-          ('siPytest', 'pytest', '0A9EDC'), ('siLinux', 'Linux', 'FCC624'), ('siCloudflareworkers', 'Cloudflare Workers', 'F38020'),
-          ('siGithubactions', 'GitHub Actions', '2088FF')]
+_SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'JavaScript': ('siJavascript', 'F7DF1E'),
+       'TypeScript': ('siTypescript', '3178C6'), 'React': ('siReact', '61DAFB'), 'MapLibre GL': ('siMaplibre', '6E8BE0'),
+       'Vite': ('siVite', 'A66BFF'), 'C': ('siC', 'A8B9CC'), 'Java': ('siOpenjdk', 'ED8B00'), 'SQL': ('siPostgresql', '6B8FFF'),
+       'HTML': ('siHtml5', 'E34F26'), 'CSS': ('siCss', '9b6ef0'), 'Git': ('siGit', 'F05032'), 'GitHub': ('siGithub', 'FFFFFF'),
+       'SQLite': ('siSqlite', '4FA8D8'), 'Gmail API': ('siGmail', 'EA4335'), 'pytest': ('siPytest', '0A9EDC'),
+       'Linux': ('siLinux', 'FCC624'), 'Cloudflare Workers': ('siCloudflareworkers', 'F38020'),
+       'GitHub Actions': ('siGithubactions', '2088FF')}
+# ring order alternates wide and narrow chips so neighbours never collide at the front of the orbit
+RING = ['Python', 'C', 'TypeScript', 'Git', 'React', 'Cloudflare Workers', 'Vite', 'JavaScript', 'SQL', 'GitHub Actions',
+        'CSS', 'FastAPI', 'Java', 'MapLibre GL', 'HTML', 'Gmail API', 'Linux', 'SQLite', 'pytest', 'GitHub']
+skills = [(_SK[l][0], l, _SK[l][1]) for l in RING]
 TWO = 2 * math.pi
 
 def orbit_style(R, k, phi, T):
@@ -21,20 +26,20 @@ def orbit_style(R, k, phi, T):
 
 # ring of chips
 TR = 34
-RX, A = 400, math.radians(14.5)
+RX, A = 420, math.radians(14.5)
 chips = []
 for i, (key, label, hexc) in enumerate(skills):
     phi = i / len(skills) * TWO
-    tw = text_width(label, 'sans-m', 13.5)
-    cw = 12 + 16 + 8 + tw + 14
+    tw = text_width(label, 'sans-m', 12.5)
+    cw = 10 + 15 + 7 + tw + 12
     x0 = -cw / 2
-    ld, _ = text_d(label, 'sans-m', 13.5, x0 + 12 + 16 + 8, 4.8)
+    ld, _ = text_d(label, 'sans-m', 12.5, x0 + 10 + 15 + 7, 4.5)
     icon = ICONS[key]['path']
-    s = 16 / 24
+    s = 15 / 24
     chips.append(
         f'<g transform="translate({CX} {CY})" style="{orbit_style(RX, RX * math.sin(A), phi, TR)}"><g class="x"><g class="y"><g class="d">'
-        f'<rect x="{f1(x0)}" y="-19" width="{f1(cw)}" height="38" rx="19" fill="#0d121c" stroke="#{hexc}" stroke-opacity=".55"/>'
-        f'<path transform="translate({f1(x0 + 12)} -8) scale({f2(s)})" fill="#{hexc}" d="{icon}"/>'
+        f'<rect x="{f1(x0)}" y="-17" width="{f1(cw)}" height="34" rx="17" fill="#0d121c" stroke="#{hexc}" stroke-opacity=".55"/>'
+        f'<path transform="translate({f1(x0 + 10)} -7.5) scale({f2(s)})" fill="#{hexc}" d="{icon}"/>'
         f'<path fill="{INK}" d="{ld}"/></g></g></g></g>')
 
 # particle globe
@@ -91,3 +96,51 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 </svg>'''
 open(OUT + '/stack.svg', 'w').write(svg)
 print('bytes', len(svg))
+
+
+# ---------------------------------------------------------------- sorted list of every skill
+GROUPS = [('Languages', ['C', 'Java', 'JavaScript', 'Python', 'SQL', 'TypeScript']),
+          ('Frontend', ['CSS', 'HTML', 'MapLibre GL', 'React', 'Vite']),
+          ('Backend & Data', ['Cloudflare Workers', 'FastAPI', 'Gmail API', 'SQLite']),
+          ('Tools & Testing', ['Git', 'GitHub', 'GitHub Actions', 'Linux', 'pytest'])]
+BY = {l: (k, h) for k, l, h in skills}
+assert sorted(sum((g[1] for g in GROUPS), [])) == sorted(BY), 'every orbit skill must be listed once'
+LW, PAD, GAP = 1000, 30, 14
+COLW = (LW - 2 * PAD - 3 * GAP) / 4
+ROWH = 40
+LH = 70 + max(len(g[1]) for g in GROUPS) * ROWH + 18
+cols = []
+for gi, (gname, items) in enumerate(GROUPS):
+    x = PAD + gi * (COLW + GAP)
+    hd, _ = text_d(gname.upper(), 'mono-m', 11, x, 44, tracking=1.4)
+    cd, cw = text_d(f'{len(items):02d}', 'mono', 11, x + COLW, 44, anchor='end')
+    rows = [f'<path d="{hd}" fill="{GOLD}"/><path d="{cd}" fill="{INK3}"/>'
+            f'<line x1="{x}" y1="56" x2="{x + COLW}" y2="56" stroke="#fff" stroke-opacity=".1"/>']
+    for ri, label in enumerate(items):
+        key, hexc = BY[label]
+        y = 70 + ri * ROWH
+        ld, _ = text_d(label, 'sans-m', 14, x + 44, y + 21)
+        rows.append(
+            f'<g class="in" style="animation-delay:{.15 + gi * .12 + ri * .06:.2f}s">'
+            f'<rect x="{x}" y="{y}" width="{COLW}" height="32" rx="9" fill="#0d121c" stroke="#{hexc}" stroke-opacity=".35"/>'
+            f'<path transform="translate({x + 14} {y + 8}) scale({16 / 24:.4f})" fill="#{hexc}" d="{ICONS[key]["path"]}"/>'
+            f'<path d="{ld}" fill="{INK}"/></g>')
+    cols.append(''.join(rows))
+allsk = ', '.join(f'{g}: ' + ', '.join(i) for g, i in GROUPS).replace('&', '&amp;')
+lsvg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {LH}" width="{LW}" height="{LH}" role="img" aria-label="All skills, sorted. {allsk}">
+<title>All skills, sorted</title>
+<defs><clipPath id="lc"><rect width="{LW}" height="{LH}" rx="20"/></clipPath>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".05"/></pattern></defs>
+<style>
+  .in{{opacity:0;animation:in .7s cubic-bezier(.16,1,.3,1) forwards}}
+  @keyframes in{{from{{opacity:0;transform:translateX(-10px)}}to{{opacity:1;transform:none}}}}
+  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}} .in{{opacity:1}}}}
+</style>
+<g clip-path="url(#lc)">
+  <rect width="{LW}" height="{LH}" fill="{BG}"/><rect width="{LW}" height="{LH}" fill="url(#dots)"/>
+  {''.join(cols)}
+  <rect x=".5" y=".5" width="{LW - 1}" height="{LH - 1}" rx="20" fill="none" stroke="#fff" stroke-opacity=".09"/>
+</g>
+</svg>'''
+open(OUT + '/stack-list.svg', 'w').write(lsvg)
+print('list bytes', len(lsvg))
