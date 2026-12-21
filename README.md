@@ -29,7 +29,7 @@ First-year Computer Science student at UC Berkeley, Cohort Member in the CS Scho
 
 <p align="center">
   <a href="https://airshed.pages.dev"><img src="assets/p-airshed.svg" width="49%" alt="Airshed: live California air quality map from EPA AirNow monitor readings"></a>
-  <a href="https://cardin-ia.github.io/Calyx/"><img src="assets/p-calyx.svg" width="49%" alt="Calyx: interactive 3D herbarium of flowers rendered as particles and ASCII with Three.js and WebGL"></a>
+  <a href="https://cardin-ia.github.io/calyx/"><img src="assets/p-calyx.svg" width="49%" alt="Calyx: interactive 3D herbarium of flowers rendered as particles and ASCII with Three.js and WebGL"></a>
 </p>
 <p align="center">
   <a href="https://cardly.study"><img src="assets/p-cardly.svg" width="49%" alt="Cardly: free AP flashcard site used at 10+ schools"></a>
