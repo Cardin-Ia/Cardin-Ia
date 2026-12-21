@@ -169,6 +169,9 @@ card('p-ecoclean', f'{C}/ecoclean-720.webp', 'Eco Clean', 'LIVE BUSINESS', GREEN
 card('p-airshed', os.path.join(HERE, 'shots/airshed-720.webp'), 'Airshed', 'LIVE · EPA AIRNOW', GREEN, 'airshed.pages.dev',
      'Statewide California air quality map with live EPA AirNow monitor readings, AQI estimates, place search and hourly replay.',
      ['TypeScript', 'React', 'MapLibre GL'], 0)
+card('p-calyx', os.path.join(HERE, 'shots/calyx-720.webp'), 'Calyx', 'THREE.JS · WEBGL 2', BLUE, 'cardin-ia.github.io/Calyx',
+     'An interactive digital herbarium: flowers grown from parametric curves into glowing point clouds, as particles or living ASCII.',
+     ['TypeScript', 'Three.js', 'WebGL'], 0.3)
 
 # ---------------------------------------------------------------- portfolio feature
 def feature():

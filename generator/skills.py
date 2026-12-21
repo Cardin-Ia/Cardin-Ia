@@ -12,10 +12,11 @@ _SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'Ja
        'HTML': ('siHtml5', 'E34F26'), 'CSS': ('siCss', '9b6ef0'), 'Git': ('siGit', 'F05032'), 'GitHub': ('siGithub', 'FFFFFF'),
        'SQLite': ('siSqlite', '4FA8D8'), 'Gmail API': ('siGmail', 'EA4335'), 'pytest': ('siPytest', '0A9EDC'),
        'Linux': ('siLinux', 'FCC624'), 'Cloudflare Workers': ('siCloudflareworkers', 'F38020'),
-       'GitHub Actions': ('siGithubactions', '2088FF')}
+       'GitHub Actions': ('siGithubactions', '2088FF'), 'Three.js': ('siThreedotjs', 'E8ECF5'),
+       'WebGL': ('siWebgl', 'FF5A78')}
 # ring order alternates wide and narrow chips so neighbours never collide at the front of the orbit
 RING = ['Python', 'C', 'TypeScript', 'Git', 'React', 'Cloudflare Workers', 'Vite', 'JavaScript', 'SQL', 'GitHub Actions',
-        'CSS', 'FastAPI', 'Java', 'MapLibre GL', 'HTML', 'Gmail API', 'Linux', 'SQLite', 'pytest', 'GitHub']
+        'CSS', 'FastAPI', 'Java', 'MapLibre GL', 'HTML', 'Gmail API', 'Linux', 'Three.js', 'SQLite', 'WebGL', 'pytest', 'GitHub']
 skills = [(_SK[l][0], l, _SK[l][1]) for l in RING]
 TWO = 2 * math.pi
 
@@ -100,7 +101,7 @@ print('bytes', len(svg))
 
 # ---------------------------------------------------------------- sorted list of every skill
 GROUPS = [('Languages', ['C', 'Java', 'JavaScript', 'Python', 'SQL', 'TypeScript']),
-          ('Frontend', ['CSS', 'HTML', 'MapLibre GL', 'React', 'Vite']),
+          ('Frontend', ['CSS', 'HTML', 'MapLibre GL', 'React', 'Three.js', 'Vite', 'WebGL']),
           ('Backend & Data', ['Cloudflare Workers', 'FastAPI', 'Gmail API', 'SQLite']),
           ('Tools & Testing', ['Git', 'GitHub', 'GitHub Actions', 'Linux', 'pytest'])]
 BY = {l: (k, h) for k, l, h in skills}
