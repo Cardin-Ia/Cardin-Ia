@@ -5,7 +5,7 @@
 <a href="https://cardin-ia.github.io"><img src="https://img.shields.io/badge/Portfolio-06080d?style=for-the-badge&logo=githubpages&logoColor=FDB515" alt="Portfolio"></a>
 <a href="https://linkedin.com/in/cardin-ia"><img src="https://img.shields.io/badge/LinkedIn-06080d?style=for-the-badge&logo=linkedin&logoColor=5b8cff" alt="LinkedIn"></a>
 <a href="https://cardin-ia.github.io/assets/Cardin-Ia-Resume.pdf"><img src="https://img.shields.io/badge/Resume-06080d?style=for-the-badge&logo=readdotcv&logoColor=2bc48a" alt="Resume"></a>
-<img src="https://img.shields.io/badge/Open_to-Summer_2027_SWE-FDB515?style=for-the-badge&labelColor=06080d" alt="Open to Summer 2027 SWE internships">
+<img src="https://img.shields.io/badge/Open_to-Summer_2027_SWE,_QA_&_IT_Internships-FDB515?style=for-the-badge&labelColor=06080d" alt="Open to Summer 2027 SWE, QA and IT internships">
 
 </div>
 
@@ -21,7 +21,7 @@ First-year Computer Science student at UC Berkeley, Cohort Member in the CS Scho
 - **Cold Mail** tracks the cold internship emails I send every day, with 200+ tests running on CI.
 - Clovis High valedictorian, #1 of 632.
 - Most interested in **systems and security**.
-- Looking for a **Summer 2027 SWE internship**.
+- Looking for a **Summer 2027 SWE, QA or IT internship**.
 
 <br clear="right">
 
@@ -54,7 +54,7 @@ First-year Computer Science student at UC Berkeley, Cohort Member in the CS Scho
 
 <img src="assets/h-now.svg" width="100%" alt="04 ~/now">
 
-<img src="assets/now.svg" width="100%" alt="class Cardin: school UC Berkeley, major Computer Science, role CSUA Industry Relations Officer, building Cardly, Cold Mail and Animator, seeking a summer 2027 SWE internship">
+<img src="assets/now.svg" width="100%" alt="class Cardin: school UC Berkeley, major Computer Science, role CSUA Industry Relations Officer, building Cardly, Cold Mail and Animator, seeking a summer 2027 SWE, QA or IT internship">
 
 <img src="assets/h-contact.svg" width="100%" alt="05 ~/contact">
 

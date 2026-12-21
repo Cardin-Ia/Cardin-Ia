@@ -43,7 +43,7 @@ for (px, py) in pts:
 roles = ['CSUA Industry Relations Officer',
          'Building Cardly, used by students at 10+ schools',
          'Cold Mail: 200+ tests passing on CI',
-         'Looking for a Summer 2027 SWE internship']
+         'Looking for a Summer 2027 SWE, QA or IT internship']
 role_paths = []
 for i, r in enumerate(roles):
     d, _ = text_d(r, 'sans', 21, W / 2, 334, anchor='middle')

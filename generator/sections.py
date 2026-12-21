@@ -229,7 +229,7 @@ def terminal():
         [('    major    ', D), ('= ', K), ('"Computer Science"', S_)],
         [('    role     ', D), ('= ', K), ('"CSUA Industry Relations Officer"', S_)],
         [('    building ', D), ('= ', K), ('[', D), ('"Cardly"', S_), (', ', D), ('"Cold Mail"', S_), (', ', D), ('"Animator"', S_), (']', D)],
-        [('    seeking  ', D), ('= ', K), ('"SWE internship, summer 2027"', S_), ('  # open to chat', C_)],
+        [('    seeking  ', D), ('= ', K), ('"SWE, QA or IT internship, summer 2027"', S_), ('  # open to chat', C_)],
     ]
     fs, lh, top = 15, 27, 78
     cw = text_width('m', 'mono', fs)
