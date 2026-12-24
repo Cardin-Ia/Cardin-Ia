@@ -3,8 +3,8 @@ import json, math, random
 from lib import *
 
 rnd = random.Random(5)
-W, H = 1000, 350
-CX, CY = 500, 178
+W, H = 1000, 430
+CX, CY = 500, 212
 ICONS = json.load(open(os.path.join(HERE, 'icons.json')))
 _SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'JavaScript': ('siJavascript', 'F7DF1E'),
        'TypeScript': ('siTypescript', '3178C6'), 'React': ('siReact', '61DAFB'), 'MapLibre GL': ('siMaplibre', '6E8BE0'),
@@ -13,10 +13,13 @@ _SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'Ja
        'SQLite': ('siSqlite', '4FA8D8'), 'Gmail API': ('siGmail', 'EA4335'), 'pytest': ('siPytest', '0A9EDC'),
        'Linux': ('siLinux', 'FCC624'), 'Cloudflare Workers': ('siCloudflareworkers', 'F38020'),
        'GitHub Actions': ('siGithubactions', '2088FF'), 'Three.js': ('siThreedotjs', 'E8ECF5'),
-       'WebGL': ('siWebgl', 'FF5A78')}
-# ring order alternates wide and narrow chips so neighbours never collide at the front of the orbit
-RING = ['Python', 'C', 'TypeScript', 'Git', 'React', 'Cloudflare Workers', 'Vite', 'JavaScript', 'SQL', 'GitHub Actions',
-        'CSS', 'FastAPI', 'Java', 'MapLibre GL', 'HTML', 'Gmail API', 'Linux', 'Three.js', 'SQLite', 'WebGL', 'pytest', 'GitHub']
+       'WebGL': ('siWebgl', 'FF5A78'), 'Canvas': ('apiCanvas', 'FF8A5C'), 'Web Audio API': ('apiWebAudio', 'FF5C8A'),
+       'IndexedDB': ('apiIndexedDB', '7FD6A8')}
+# two orbits around the globe, so 25 chips have room; wide chips alternate with narrow ones
+OUTER = ['Python', 'Cloudflare Workers', 'C', 'TypeScript', 'Git', 'Web Audio API', 'React', 'GitHub Actions', 'SQL',
+         'JavaScript', 'HTML', 'MapLibre GL', 'Java', 'Gmail API']
+INNER = ['Canvas', 'Vite', 'Three.js', 'pytest', 'IndexedDB', 'CSS', 'FastAPI', 'Linux', 'WebGL', 'GitHub', 'SQLite']
+RING = OUTER + INNER
 skills = [(_SK[l][0], l, _SK[l][1]) for l in RING]
 TWO = 2 * math.pi
 
@@ -27,10 +30,11 @@ def orbit_style(R, k, phi, T):
 
 # ring of chips
 TR = 34
-RX, A = 420, math.radians(14.5)
+ORBITS = [(OUTER, 425, math.radians(21.5), 34, 0.0), (INNER, 268, math.radians(19), 26, 0.35)]   # skills, radius, tilt, seconds, phase
 chips = []
 for i, (key, label, hexc) in enumerate(skills):
-    phi = i / len(skills) * TWO
+    ring, RX, A, TR, off = ORBITS[0] if label in OUTER else ORBITS[1]
+    phi = ring.index(label) / len(ring) * TWO + off
     tw = text_width(label, 'sans-m', 12.5)
     cw = 10 + 15 + 7 + tw + 12
     x0 = -cw / 2
@@ -38,7 +42,7 @@ for i, (key, label, hexc) in enumerate(skills):
     icon = ICONS[key]['path']
     s = 15 / 24
     chips.append(
-        f'<g transform="translate({CX} {CY})" style="{orbit_style(RX, RX * math.sin(A), phi, TR)}"><g class="x"><g class="y"><g class="d">'
+        f'<g transform="translate({CX} {CY})" style="{orbit_style(RX, RX * math.sin(A), phi, TR)};--t:{TR / 2}s"><g class="x"><g class="y"><g class="d">'
         f'<rect x="{f1(x0)}" y="-17" width="{f1(cw)}" height="34" rx="17" fill="#0d121c" stroke="#{hexc}" stroke-opacity=".55"/>'
         f'<path transform="translate({f1(x0 + 10)} -7.5) scale({f2(s)})" fill="#{hexc}" d="{icon}"/>'
         f'<path fill="{INK}" d="{ld}"/></g></g></g></g>')
@@ -70,10 +74,10 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   <linearGradient id="trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLUE}" stop-opacity=".12"/><stop offset="1" stop-color="{GOLD}" stop-opacity=".55"/></linearGradient>
 </defs>
 <style>
-  .x,.xs{{animation:mx {TR / 2}s cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--p)}}
-  .y,.ys{{animation:my {TR / 2}s cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--q)}}
+  .x,.xs{{animation:mx var(--t,17s) cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--p)}}
+  .y,.ys{{animation:my var(--t,17s) cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--q)}}
   .xs,.ys,.ys circle{{animation-duration:{TS / 2}s}}
-  .d{{transform-box:fill-box;transform-origin:center;animation:md {TR / 2}s cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--q)}}
+  .d{{transform-box:fill-box;transform-origin:center;animation:md var(--t,17s) cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--q)}}
   .ys circle{{fill:#bcd0ff;animation:mo {TS / 2}s cubic-bezier(.37,0,.63,1) infinite alternate both;animation-delay:var(--q)}}
   .ys .g{{fill:{GOLD}}}
   @keyframes mx{{from{{transform:translateX(var(--r))}}to{{transform:translateX(calc(var(--r) * -1))}}}}
@@ -88,7 +92,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
   <rect width="{W}" height="{H}" fill="{BG}"/>
   <rect width="{W}" height="{H}" fill="url(#dots)"/>
   <ellipse class="pulse" cx="{CX}" cy="{CY}" rx="190" ry="150" fill="url(#core)"/>
-  <ellipse cx="{CX}" cy="{CY}" rx="{RX}" ry="{f1(RX * math.sin(A))}" fill="none" stroke="url(#trk)" stroke-dasharray="2 6"/>
+  {''.join(f'<ellipse cx="{CX}" cy="{CY}" rx="{o[1]}" ry="{f1(o[1] * math.sin(o[2]))}" fill="none" stroke="url(#trk)" stroke-dasharray="2 6"/>' for o in ORBITS)}
   <g>{''.join(glob)}</g>
   <path d="{core}" fill="{INK}" fill-opacity=".9"/>
   <g>{''.join(chips)}</g>
@@ -101,8 +105,8 @@ print('bytes', len(svg))
 
 # ---------------------------------------------------------------- sorted list of every skill
 GROUPS = [('Languages', ['C', 'Java', 'JavaScript', 'Python', 'SQL', 'TypeScript']),
-          ('Frontend', ['CSS', 'HTML', 'MapLibre GL', 'React', 'Three.js', 'Vite', 'WebGL']),
-          ('Backend & Data', ['Cloudflare Workers', 'FastAPI', 'Gmail API', 'SQLite']),
+          ('Frontend', ['Canvas', 'CSS', 'HTML', 'MapLibre GL', 'React', 'Three.js', 'Vite', 'Web Audio API', 'WebGL']),
+          ('Backend & Data', ['Cloudflare Workers', 'FastAPI', 'Gmail API', 'IndexedDB', 'SQLite']),
           ('Tools & Testing', ['Git', 'GitHub', 'GitHub Actions', 'Linux', 'pytest'])]
 BY = {l: (k, h) for k, l, h in skills}
 assert sorted(sum((g[1] for g in GROUPS), [])) == sorted(BY), 'every orbit skill must be listed once'

@@ -170,8 +170,11 @@ card('p-airshed', os.path.join(HERE, 'shots/airshed-720.webp'), 'Airshed', 'LIVE
      'Statewide California air quality map with live EPA AirNow monitor readings, AQI estimates, place search and hourly replay.',
      ['TypeScript', 'React', 'MapLibre GL'], 0)
 card('p-calyx', os.path.join(HERE, 'shots/calyx-720.webp'), 'Calyx', 'THREE.JS · WEBGL 2', BLUE, 'cardin-ia.github.io/calyx',
-     'An interactive digital herbarium: flowers grown from parametric curves into glowing point clouds, as particles or living ASCII.',
+     'A digital herbarium of 17 flowers in particles, ASCII or solid petals, with bouquets and letters that carry your own words.',
      ['TypeScript', 'Three.js', 'WebGL'], 0.3)
+card('p-nullverse', os.path.join(HERE, 'shots/nullverse-720.webp'), 'Nullverse', 'LYRIC STUDIO', GOLD, 'cardin-ia.github.io/nullverse',
+     'Turns a song into a lyric video written as code: words type out in time as JavaScript, Python or Assembly, then export as MP4.',
+     ['JavaScript', 'Canvas', 'Web Audio API', 'IndexedDB'], 0)
 
 # ---------------------------------------------------------------- portfolio feature
 def feature():
