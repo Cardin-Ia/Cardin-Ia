@@ -78,6 +78,8 @@ def card(fname, img, title, badge, badge_col, url, desc, stack, delay=0.0):
     iw, ih = 560, 350          # image at 16:10, window crops it
     wx, wy, ww, wh = 20, 20, 560, 300
     bar = 28
+    # Keep the four buddies in view throughout the pan.
+    offset = 45 if fname == "p-pharos" else 0
     data = b64img(img, iw, ih)
     title_d, tw = text_d(title, 'sans-sb', 27, 24, 372, tracking=-0.5)
     url_d, uw = text_d(url, 'mono', 11, wx + ww / 2, wy + 18.5, anchor='middle')
@@ -110,7 +112,7 @@ def card(fname, img, title, badge, badge_col, url, desc, stack, delay=0.0):
   .px rect{{opacity:0;transform-box:fill-box;transform-origin:center;animation:px .5s cubic-bezier(.16,1,.3,1) forwards}}
   @keyframes px{{from{{opacity:0;transform:scale(.2)}}to{{opacity:1;transform:none}}}}
   .pan{{animation:pan 11s ease-in-out {delay + 1.6:.1f}s infinite alternate}}
-  @keyframes pan{{to{{transform:translateY(-{ih - (wh - bar)}px)}}}}
+  @keyframes pan{{to{{transform:translateY(-{ih - (wh - bar) - offset}px)}}}}
   .glare{{animation:glare 7s cubic-bezier(.65,0,.35,1) {delay + 1.8:.1f}s infinite}}
   @keyframes glare{{0%{{transform:translateX(-260px) skewX(-18deg)}}35%,100%{{transform:translateX({W + 60}px) skewX(-18deg)}}}}
   .rise{{opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}}
@@ -124,7 +126,7 @@ def card(fname, img, title, badge, badge_col, url, desc, stack, delay=0.0):
   <rect width="{W}" height="{H}" fill="url(#cardg)"/>
   <g clip-path="url(#wc)">
     <rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="#0b0f17"/>
-    <g mask="url(#px)"><image class="pan" x="{wx}" y="{wy + bar}" width="{iw}" height="{ih}" href="{data}"/></g>
+    <g mask="url(#px)"><image class="pan" x="{wx}" y="{wy + bar - offset}" width="{iw}" height="{ih}" href="{data}"/></g>
     <rect x="{wx}" y="{wy + bar}" width="{ww}" height="{wh - bar}" fill="url(#shade)"/>
     <rect x="{wx}" y="{wy}" width="{ww}" height="{bar}" fill="#151a24"/>
     <circle cx="{wx + 16}" cy="{wy + 14}" r="4.5" fill="#ff5f57"/><circle cx="{wx + 30}" cy="{wy + 14}" r="4.5" fill="#febc2e"/><circle cx="{wx + 44}" cy="{wy + 14}" r="4.5" fill="#28c840"/>
@@ -166,6 +168,9 @@ card('p-fic', f'{SITE}/projects/fic-720.webp', 'FIC Leaderboard', '60+ MEMBERS',
 card('p-ecoclean', f'{C}/ecoclean-720.webp', 'Eco Clean', 'LIVE BUSINESS', GREEN, 'ecocleansurfacecare.com',
      'Rebuilt my family’s carpet and tile cleaning business site from scratch, with a booking form that goes straight to my dad’s inbox.',
      ['HTML/CSS', 'JavaScript', 'Forms'], 0.3)
+card('p-pharos', os.path.join(HERE, 'shots/pharos-720.webp'), 'Pharos', 'WEB + DESKTOP', GREEN, 'cardin-ia.github.io/pharos',
+     'A dashboard for tasks, timers and alerts. Four 3D buddies wake up and carry a clue about what needs your attention.',
+     ['TypeScript', 'React', 'Three.js', 'Electron', 'Playwright'], 0)
 card('p-airshed', os.path.join(HERE, 'shots/airshed-720.webp'), 'Airshed', 'LIVE · EPA AIRNOW', GREEN, 'airshed.pages.dev',
      'Statewide California air quality map with live EPA AirNow monitor readings, AQI estimates, place search and hourly replay.',
      ['TypeScript', 'React', 'MapLibre GL'], 0)
@@ -231,7 +236,7 @@ def terminal():
         [('    school   ', D), ('= ', K), ('"UC Berkeley"', S_)],
         [('    major    ', D), ('= ', K), ('"Computer Science"', S_)],
         [('    role     ', D), ('= ', K), ('"CSUA Industry Relations Officer"', S_)],
-        [('    building ', D), ('= ', K), ('[', D), ('"Cardly"', S_), (', ', D), ('"Cold Mail"', S_), (', ', D), ('"Animator"', S_), (']', D)],
+        [('    building ', D), ('= ', K), ('[', D), ('"Pharos"', S_), (', ', D), ('"Cardly"', S_), (', ', D), ('"Cold Mail"', S_), (', ', D), ('"Animator"', S_), (']', D)],
         [('    seeking  ', D), ('= ', K), ('"SWE, QA or IT internship, summer 2027"', S_), ('  # open to chat', C_)],
     ]
     fs, lh, top = 15, 27, 78
@@ -253,7 +258,7 @@ def terminal():
                    f'@keyframes c{i}{{0%,{a:.2f}%{{transform:scaleX(0)}}{b:.2f}%,94%{{transform:scaleX(1)}}97%,100%{{transform:scaleX(0)}}}}')
         t += dur + (0.5 if i == 0 else 0.12)
     title, _ = text_d('cardin@berkeley: ~/now', 'mono', 12, W / 2, 27, anchor='middle')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Now: UC Berkeley Computer Science, CSUA Industry Relations Officer, building Cardly, Cold Mail and Animator, seeking a summer 2027 SWE internship">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Now: UC Berkeley Computer Science, CSUA Industry Relations Officer, building Pharos, Cardly, Cold Mail and Animator, seeking a summer 2027 SWE internship">
 <title>~/now</title>
 <defs>{''.join(clips)}<clipPath id="cc"><rect width="{W}" height="{H}" rx="16"/></clipPath>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity=".018"/></pattern></defs>

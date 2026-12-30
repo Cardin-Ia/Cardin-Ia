@@ -6,7 +6,8 @@ rnd = random.Random(5)
 W, H = 1000, 430
 CX, CY = 500, 212
 ICONS = json.load(open(os.path.join(HERE, 'icons.json')))
-_SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'JavaScript': ('siJavascript', 'F7DF1E'),
+_SK = {'Electron': ('siElectron', '9FEAF9'), 'Playwright': ('devPlaywright', '52CE65'),
+       'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'JavaScript': ('siJavascript', 'F7DF1E'),
        'TypeScript': ('siTypescript', '3178C6'), 'React': ('siReact', '61DAFB'), 'MapLibre GL': ('siMaplibre', '6E8BE0'),
        'Vite': ('siVite', 'A66BFF'), 'C': ('siC', 'A8B9CC'), 'Java': ('siOpenjdk', 'ED8B00'), 'SQL': ('siPostgresql', '6B8FFF'),
        'HTML': ('siHtml5', 'E34F26'), 'CSS': ('siCss', '9b6ef0'), 'Git': ('siGit', 'F05032'), 'GitHub': ('siGithub', 'FFFFFF'),
@@ -16,9 +17,9 @@ _SK = {'Python': ('siPython', '3776AB'), 'FastAPI': ('siFastapi', '05A895'), 'Ja
        'WebGL': ('siWebgl', 'FF5A78'), 'Canvas': ('apiCanvas', 'FF8A5C'), 'Web Audio API': ('apiWebAudio', 'FF5C8A'),
        'IndexedDB': ('apiIndexedDB', '7FD6A8')}
 # two orbits around the globe, so 25 chips have room; wide chips alternate with narrow ones
-OUTER = ['Python', 'Cloudflare Workers', 'C', 'TypeScript', 'Git', 'Web Audio API', 'React', 'GitHub Actions', 'SQL',
+OUTER = ['Playwright', 'Python', 'Cloudflare Workers', 'C', 'TypeScript', 'Git', 'Web Audio API', 'React', 'GitHub Actions', 'SQL',
          'JavaScript', 'HTML', 'MapLibre GL', 'Java', 'Gmail API']
-INNER = ['Canvas', 'Vite', 'Three.js', 'pytest', 'IndexedDB', 'CSS', 'FastAPI', 'Linux', 'WebGL', 'GitHub', 'SQLite']
+INNER = ['Electron', 'Canvas', 'Vite', 'Three.js', 'pytest', 'IndexedDB', 'CSS', 'FastAPI', 'Linux', 'WebGL', 'GitHub', 'SQLite']
 RING = OUTER + INNER
 skills = [(_SK[l][0], l, _SK[l][1]) for l in RING]
 TWO = 2 * math.pi
@@ -107,7 +108,7 @@ print('bytes', len(svg))
 GROUPS = [('Languages', ['C', 'Java', 'JavaScript', 'Python', 'SQL', 'TypeScript']),
           ('Frontend', ['Canvas', 'CSS', 'HTML', 'MapLibre GL', 'React', 'Three.js', 'Vite', 'Web Audio API', 'WebGL']),
           ('Backend & Data', ['Cloudflare Workers', 'FastAPI', 'Gmail API', 'IndexedDB', 'SQLite']),
-          ('Tools & Testing', ['Git', 'GitHub', 'GitHub Actions', 'Linux', 'pytest'])]
+          ('Tools & Testing', ['Electron', 'Git', 'GitHub', 'GitHub Actions', 'Linux', 'Playwright', 'pytest'])]
 BY = {l: (k, h) for k, l, h in skills}
 assert sorted(sum((g[1] for g in GROUPS), [])) == sorted(BY), 'every orbit skill must be listed once'
 LW, PAD, GAP = 1000, 30, 14

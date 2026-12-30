@@ -13,7 +13,9 @@ Text is converted to outlines (HarfBuzz shaping, fontTools) so it renders in Gei
 npm i @fontsource/instrument-serif @fontsource/geist-mono @fontsource/geist-sans simple-icons
 node icons.mjs > icons.json
 pip install fonttools brotli uharfbuzz cairocffi pillow
-# the project cards read screenshots from the portfolio repo (Airshed's is in generator/shots)
+# the project cards read screenshots from the portfolio repo (the newer projects use generator/shots)
 PORTFOLIO_DIR=../../Cardin-Ia.github.io python3 sections.py
 python3 hero.py && python3 campanile.py && python3 skills.py
 ```
+
+The Playwright mark is adapted from [Devicon](https://github.com/devicons/devicon) under the [MIT license](devicon-LICENSE.txt). The Pharos card uses a render of the [original buddy models](https://github.com/Cardin-Ia/pharos/tree/1583376/src/buddies).
